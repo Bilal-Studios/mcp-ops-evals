@@ -1,0 +1,7 @@
+{
+  "name": "whatsapp-ops-guard",
+  "version": "0.1.0",
+  "description": "Stops an agent from losing settings or doing something hard to undo on a WhatsApp business account. Unofficial, tested against a simulation only.",
+  "author": { "name": "Bilal Alsaadi" },
+  "license": "MIT"
+}

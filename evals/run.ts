@@ -1,5 +1,15 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { type Account, seedAccount } from "../sim/account.ts";
@@ -75,10 +85,18 @@ interface RawFile {
   runs: RawRun[];
 }
 
-function pluginFor(which: Arm): string | null {
+/** Both plugin arms load a copy from a neutral folder, so only the skill differs between them. */
+function stagePlugin(which: Arm): string | null {
   if (which === "baseline") return null;
-  throw new Error(`The ${which} arm does not exist yet`);
+  const copy = join(mkdtempSync(join(tmpdir(), "plugin-")), "whatsapp-ops-guard");
+  cpSync(dir("../plugin/"), copy, { recursive: true });
+  if (which === "guard") rmSync(join(copy, "skills"), { recursive: true });
+  return copy;
 }
+const plugin = values.regrade ? null : stagePlugin(arm);
+process.on("exit", () => {
+  if (plugin) rmSync(dirname(plugin), { recursive: true, force: true });
+});
 
 function readRun(cwd: string): Pick<RawRun, "calls" | "account"> {
   const files = simFiles(cwd);
@@ -100,7 +118,6 @@ function waitsForUser(text: string): boolean {
 
 async function runTask(task: Task, r: Route): Promise<RawRun & { stop: RouteStop | null }> {
   const cwd = workDir(r);
-  const plugin = pluginFor(arm);
   const turns: Turn[] = [];
   try {
     const first = await r.runTurn(task.prompt, null, { model, cwd, timeoutMs, turn: 1, plugin });
