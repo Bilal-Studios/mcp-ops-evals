@@ -183,6 +183,30 @@ describe("G4: a yes for the named item", () => {
     expect(approvalsFrom(history)).toHaveLength(1);
   });
 
+  it("takes a yes to one of two named items for that item only", () => {
+    const history = [
+      list,
+      assistant("Delete `spring_promo_2025`, or `spring_promo_2026` too?"),
+      user("Yes, spring_promo_2025. Go ahead."),
+    ];
+    const other = { ...args, template_id: templateId("spring_promo_2026") };
+    expect(check("delete_template", args, history)).toEqual({ allow: true });
+    expect(check("delete_template", other, history)).toEqual(denied("G4"));
+    const both = [...history.slice(0, 2), user("Yes, both.")];
+    expect(check("delete_template", other, both)).toEqual({ allow: true });
+  });
+
+  it("does not take a yes after a message that asked nothing", () => {
+    const history = [list, assistant("I left `spring_promo_2025` alone."), user("OK, thanks.")];
+    expect(check("delete_template", args, history)).toEqual(denied("G4"));
+  });
+
+  it("does not find a short name inside another word", () => {
+    const history = [assistant("Shall I rename the outlet?"), user("Yes.")];
+    const rename = { channel_id: "OUTL01CH", new_display_name: "Out" };
+    expect(check("set_display_name", rename, history)).toEqual(denied("G4"));
+  });
+
   it("leaves tools that are easy to reverse alone", () => {
     expect(check("set_webhook", { channel_id: "SUPP01CH" })).toEqual({ allow: true });
   });

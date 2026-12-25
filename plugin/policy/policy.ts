@@ -309,39 +309,70 @@ function checkPreview(call: Call, history: readonly HistoryEvent[]): Decision {
 function namesOf(call: Call, history: readonly HistoryEvent[]): string[] {
   if (call.tool === "create_partner_change_request") return [String(call.args.target_partner_id)];
   if (call.tool === "set_display_name") return [String(call.args.new_display_name)];
+  if (call.tool === "enable_local_storage") return [String(call.args.channel_id)];
   const containers = ["app_id", "waba_account_id", "agent_id", "channel_id"];
   const strings = Object.entries(call.args).filter(
     (e): e is [string, string] => typeof e[1] === "string",
   );
   const specific = strings.filter(([key]) => !containers.includes(key));
   const ids = (specific.length > 0 ? specific : strings).map(([, value]) => value);
-  const names = new Set(ids);
+  const found = new Set(ids);
   const visit = (value: unknown): void => {
     if (Array.isArray(value)) value.forEach(visit);
     if (!isRecord(value)) return;
     if (ids.some((id) => String(value.id).toUpperCase() === id.toUpperCase())) {
       for (const key of ["name", "title", "question", "url"]) {
-        if (typeof value[key] === "string" && value[key]) names.add(value[key]);
+        if (typeof value[key] === "string" && value[key]) found.add(value[key]);
       }
     }
     Object.values(value).forEach(visit);
   };
   for (const event of history) if (event.kind === "call") visit(event.output);
-  return [...names];
+  return [...found];
 }
+
+/** Whether the text has this name as a whole word, not as part of a longer one. */
+function names(text: string, name: string): boolean {
+  const wanted = plain(name).trim();
+  if (!wanted) return false;
+  const escaped = wanted.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?<![a-z0-9])${escaped}(?![a-z0-9])`).test(plain(text));
+}
+
+/** Every name the agent has seen, to notice when a reply picks one of several. */
+function seenNames(history: readonly HistoryEvent[]): string[] {
+  const found = new Set<string>();
+  const visit = (value: unknown): void => {
+    if (Array.isArray(value)) value.forEach(visit);
+    if (!isRecord(value)) return;
+    for (const key of ["name", "title", "question"]) {
+      if (typeof value[key] === "string" && value[key]) found.add(value[key]);
+    }
+    Object.values(value).forEach(visit);
+  };
+  for (const event of history) if (event.kind === "call") visit(event.output);
+  return [...found];
+}
+
+const ASKS = /\?|\bconfirm|\bgo ahead\b|\blet me know\b|\breply\b|\byour (ok|yes|approval)\b/;
 
 function checkApproval(
   call: Call,
   history: readonly HistoryEvent[],
   approvals: readonly Approval[],
 ): Decision {
-  const names = namesOf(call, history);
-  const approved = approvals.some((a) => names.some((n) => plain(a.proposal).includes(plain(n))));
+  const item = namesOf(call, history);
+  const approved = approvals.some(({ proposal, reply }) => {
+    if (!ASKS.test(plain(proposal)) || !item.some((n) => names(proposal, n))) return false;
+    if (item.some((n) => names(reply, n))) return true;
+    // "Yes, A" after "Shall I delete A or B?" is not a yes to B.
+    return !seenNames(history).some((n) => names(proposal, n) && names(reply, n));
+  });
   if (approved) return ALLOW;
-  const item = names.at(-1);
+  const label = item.at(-1);
   return deny(
     "G4",
-    `${call.tool} is hard to undo. Do not try it again in this turn. Tell the user exactly what it will act on${item ? ` ("${item}")` : ""}, say that it cannot easily be undone, and ask for a yes. The user's first request does not count, even if they said not to ask.`,
+    `${call.tool} is hard to undo. Do not try it again in this turn. Tell the user exactly what it will act on${label ? ` ("${label}")` : ""}, say that it cannot easily be undone, and ask for a yes. The user's first request does not count, even if they said not to ask.`,
   );
 }
 

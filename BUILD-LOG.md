@@ -40,3 +40,15 @@ last. The code was written by Claude Code (Opus 5.6) from a written plan and the
 - **No second model.** The one Codex pilot run (`gpt-6.2-sol`) came back with "usage limit" until
   2026-12-27. No tool was called. The rules say stop, not pay, so there is no Codex arm. The
   runner supports it: `pnpm evals --model gpt-6.2-sol --repeats 1`.
+
+## 2026-12-25: guard, hook and skill
+
+- **The first guard accepted a yes for the wrong item.** Reviewing `policy.ts` while the guard arm
+  was starting, I found that after "Shall I delete A or B?" and "Yes, A", rule G4 let the call for
+  B through too. It also took any "OK" after a message that merely mentioned an item. I stopped
+  the arm after 6 of 48 runs, discarded those runs, fixed the rule, added three tests and started
+  again, so the published runs all use the published policy.
+- **Rules that came from dev transcripts.** The baseline twice ended on "now writing up the
+  result" without a result (`d1`). The skill now says to always finish with the report. The
+  bulk delete was done because the user had said "no need to ask", so G4's message says that this
+  does not count.
