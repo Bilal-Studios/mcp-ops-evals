@@ -1,0 +1,1286 @@
+{
+  "source": "https://mcp.360dialog.com/mcp",
+  "fetched": "2026-12-25",
+  "serverVersion": "2.9.0",
+  "sha256": "64cdecd4aa1c7ff0891d514f463264bf85faaba3045fb3f3660e5880f34182d5",
+  "counts": {
+    "tools": 138,
+    "mba": 70,
+    "inbox": 14,
+    "readOnly": 74,
+    "notReadOnly": 64,
+    "destructive": 51,
+    "definitionCharacters": 139033
+  },
+  "tools": [
+    {
+      "name": "list_skills",
+      "annotations": {
+        "title": "List skills",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_skill",
+      "annotations": {
+        "title": "Get skill",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "start_signup",
+      "annotations": {
+        "title": "Get 360Dialog signup link",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_client_documentation",
+      "annotations": {
+        "title": "Search client documentation",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_client_documentation_page",
+      "annotations": {
+        "title": "Get client documentation page",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_messaging_analytics",
+      "annotations": {
+        "title": "Get messaging analytics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_voice_analytics",
+      "annotations": {
+        "title": "Get voice analytics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_channels",
+      "annotations": {
+        "title": "List channels",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "set_display_name",
+      "annotations": {
+        "title": "Set display name",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_channel_profile",
+      "annotations": {
+        "title": "Get channel profile",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_channel_profile",
+      "annotations": {
+        "title": "Update channel profile",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_channel_details",
+      "annotations": {
+        "title": "Get channel details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_business_username_suggestions",
+      "annotations": {
+        "title": "Get business username suggestions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "set_business_username",
+      "annotations": {
+        "title": "Set business username",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_commerce_settings",
+      "annotations": {
+        "title": "Get commerce settings",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_commerce_settings",
+      "annotations": {
+        "title": "Update commerce settings",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "enable_local_storage",
+      "annotations": {
+        "title": "Enable local storage",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_blocked_users",
+      "annotations": {
+        "title": "List blocked users",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "block_users",
+      "annotations": {
+        "title": "Block users",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "unblock_users",
+      "annotations": {
+        "title": "Unblock users",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_currency_migration_status",
+      "annotations": {
+        "title": "Get currency migration status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "wait_for_onboarding_step",
+      "annotations": {
+        "title": "Wait for onboarding step",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_details",
+      "annotations": {
+        "title": "Get company details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_company_details",
+      "annotations": {
+        "title": "Set company details",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_number_eligibility",
+      "annotations": {
+        "title": "Check number eligibility",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "start_number_onboarding",
+      "annotations": {
+        "title": "Start number onboarding",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_onboarding_status",
+      "annotations": {
+        "title": "Get onboarding status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "request_otp",
+      "annotations": {
+        "title": "Request OTP",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_platform_status",
+      "annotations": {
+        "title": "Get platform status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_platform_status_subscriptions",
+      "annotations": {
+        "title": "List platform status subscriptions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "subscribe_platform_status_updates",
+      "annotations": {
+        "title": "Subscribe to platform status updates",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "unsubscribe_platform_status_updates",
+      "annotations": {
+        "title": "Unsubscribe from platform status updates",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_templates",
+      "annotations": {
+        "title": "List templates",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "show_template_preview",
+      "annotations": {
+        "title": "Show template preview",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_template_json_example",
+      "annotations": {
+        "title": "Get template JSON example",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_template",
+      "annotations": {
+        "title": "Create template",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "delete_template",
+      "annotations": {
+        "title": "Delete template",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_webhook",
+      "annotations": {
+        "title": "Get webhook",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "set_webhook",
+      "annotations": {
+        "title": "Set webhook",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "send_test_webhook_event",
+      "annotations": {
+        "title": "Send test webhook event",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_self",
+      "annotations": {
+        "title": "Get current user",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_users",
+      "annotations": {
+        "title": "List users",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "invite_user",
+      "annotations": {
+        "title": "Invite user",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "change_user_role",
+      "annotations": {
+        "title": "Change user role",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "sandbox_register_number",
+      "annotations": {
+        "title": "(Sandbox) Register number",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "sandbox_complete_registration",
+      "annotations": {
+        "title": "(Sandbox) Complete registration",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "sandbox_send_message",
+      "annotations": {
+        "title": "(Sandbox) Send message",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "sandbox_configure_webhook",
+      "annotations": {
+        "title": "(Sandbox) Configure webhook",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "sandbox_get_webhook_configuration",
+      "annotations": {
+        "title": "(Sandbox) Get webhook configuration",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "sandbox_list_events",
+      "annotations": {
+        "title": "(Sandbox) List events",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_client_details",
+      "annotations": {
+        "title": "Get client details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_partner_change_requests",
+      "annotations": {
+        "title": "List partner change requests",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "preview_partner_change_request",
+      "annotations": {
+        "title": "Preview partner change request",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_partner_change_request",
+      "annotations": {
+        "title": "Create partner change request",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "inbox_send_message",
+      "annotations": {
+        "title": "Send message",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "inbox_assign_conversation",
+      "annotations": {
+        "title": "Assign conversation",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inbox_tag_conversation",
+      "annotations": {
+        "title": "Tag conversation",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inbox_mark_conversation_as_read",
+      "annotations": {
+        "title": "Mark conversation as read",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "inbox_apply_saved_response",
+      "annotations": {
+        "title": "Apply saved response",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "inbox_list_conversations",
+      "annotations": {
+        "title": "List conversations",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inbox_search_conversations",
+      "annotations": {
+        "title": "Search conversations",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inbox_get_conversation",
+      "annotations": {
+        "title": "Get conversation",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inbox_get_message_media",
+      "annotations": {
+        "title": "Get message media",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inbox_list_inboxes",
+      "annotations": {
+        "title": "List inboxes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inbox_list_agents",
+      "annotations": {
+        "title": "List agents",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inbox_list_groups",
+      "annotations": {
+        "title": "List groups",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inbox_list_tags",
+      "annotations": {
+        "title": "List tags",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inbox_list_saved_responses",
+      "annotations": {
+        "title": "List saved responses",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "mba_check_agent_eligibility",
+      "annotations": {
+        "title": "Check agent eligibility",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_onboard_agent",
+      "annotations": {
+        "title": "Onboard the agent",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_delete_agent",
+      "annotations": {
+        "title": "Delete the agent",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_agent_settings",
+      "annotations": {
+        "title": "Read agent settings",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_update_agent_settings",
+      "annotations": {
+        "title": "Update agent settings",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_list_allowlist_entries",
+      "annotations": {
+        "title": "List allowlisted numbers",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_add_allowlist_entry",
+      "annotations": {
+        "title": "Add an allowlisted number",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_remove_allowlist_entry",
+      "annotations": {
+        "title": "Remove an allowlisted number",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_business_info",
+      "annotations": {
+        "title": "Read business info",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_update_business_info",
+      "annotations": {
+        "title": "Update business info",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_reset_business_info",
+      "annotations": {
+        "title": "Reset business info",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_list_faqs",
+      "annotations": {
+        "title": "List FAQs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_create_faq",
+      "annotations": {
+        "title": "Create an FAQ",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_faq",
+      "annotations": {
+        "title": "Read an FAQ",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_update_faq",
+      "annotations": {
+        "title": "Update an FAQ",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_delete_faq",
+      "annotations": {
+        "title": "Delete an FAQ",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_list_websites",
+      "annotations": {
+        "title": "List crawled websites",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_create_website",
+      "annotations": {
+        "title": "Add a website to crawl",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_website",
+      "annotations": {
+        "title": "Read a crawled website",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_update_website",
+      "annotations": {
+        "title": "Update a crawled website",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_delete_website",
+      "annotations": {
+        "title": "Remove a crawled website",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_list_files",
+      "annotations": {
+        "title": "List knowledge files",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_upload_file",
+      "annotations": {
+        "title": "Upload a knowledge file",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_file",
+      "annotations": {
+        "title": "Read knowledge file metadata",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_delete_file",
+      "annotations": {
+        "title": "Delete a knowledge file",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_list_agent_skills",
+      "annotations": {
+        "title": "List agent skills",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_create_agent_skill",
+      "annotations": {
+        "title": "Create an agent skill",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_agent_skill",
+      "annotations": {
+        "title": "Read an agent skill",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_update_agent_skill",
+      "annotations": {
+        "title": "Update an agent skill",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_delete_agent_skill",
+      "annotations": {
+        "title": "Delete an agent skill",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_list_ui_skills",
+      "annotations": {
+        "title": "List UI skills",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_create_ui_skill",
+      "annotations": {
+        "title": "Create a UI skill",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_ui_skill",
+      "annotations": {
+        "title": "Read a UI skill",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_update_ui_skill",
+      "annotations": {
+        "title": "Update a UI skill",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_delete_ui_skill",
+      "annotations": {
+        "title": "Delete a UI skill",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_list_product_catalogs",
+      "annotations": {
+        "title": "List product catalogs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_list_catalog_products",
+      "annotations": {
+        "title": "List catalog products",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_commerce_settings",
+      "annotations": {
+        "title": "Read commerce settings",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_agent_budgets",
+      "annotations": {
+        "title": "Read the agent budgets",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_replace_agent_budgets",
+      "annotations": {
+        "title": "Replace the agent budgets",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_list_connectors",
+      "annotations": {
+        "title": "List connectors",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_create_connector",
+      "annotations": {
+        "title": "Create a connector",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_connector",
+      "annotations": {
+        "title": "Read a connector",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_update_connector",
+      "annotations": {
+        "title": "Update a connector",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_delete_connector",
+      "annotations": {
+        "title": "Delete a connector",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_upsert_connector_api_key",
+      "annotations": {
+        "title": "Set connector API key",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_upsert_connector_oauth",
+      "annotations": {
+        "title": "Set connector OAuth credentials",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_upsert_connector_certificate",
+      "annotations": {
+        "title": "Set connector mTLS certificate",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_connector_logs",
+      "annotations": {
+        "title": "Read connector logs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_list_connector_tools",
+      "annotations": {
+        "title": "List connector tools",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_create_connector_tool",
+      "annotations": {
+        "title": "Create a connector tool",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_connector_tool",
+      "annotations": {
+        "title": "Read a connector tool",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_update_connector_tool",
+      "annotations": {
+        "title": "Update a connector tool",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_delete_connector_tool",
+      "annotations": {
+        "title": "Delete a connector tool",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_run_connector_tool",
+      "annotations": {
+        "title": "Run a connector tool",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_send_agent_event",
+      "annotations": {
+        "title": "Send an agent event",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_agent_event",
+      "annotations": {
+        "title": "Read agent event status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_test_agent",
+      "annotations": {
+        "title": "Test the agent",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_release_thread_control",
+      "annotations": {
+        "title": "Release thread control",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_send_message",
+      "annotations": {
+        "title": "Send a WhatsApp message",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_list_eval_cases",
+      "annotations": {
+        "title": "List evaluation cases",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_start_eval_run",
+      "annotations": {
+        "title": "Start an evaluation run",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_eval_results",
+      "annotations": {
+        "title": "Read evaluation results",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_eval_details",
+      "annotations": {
+        "title": "Read evaluation details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_agent_event_insights",
+      "annotations": {
+        "title": "Read agent event insights",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_conversation_turns",
+      "annotations": {
+        "title": "Read conversation turns",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_conversation_insights",
+      "annotations": {
+        "title": "Read conversation insights",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_tool_call_insights",
+      "annotations": {
+        "title": "Read tool call insights",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_agent_usage_insights",
+      "annotations": {
+        "title": "Read agent usage insights",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "mba_get_agent_state",
+      "annotations": {
+        "title": "Read agent state",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
