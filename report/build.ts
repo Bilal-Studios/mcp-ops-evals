@@ -186,6 +186,7 @@ const html = readFileSync(join(root, "report/template.html"), "utf8").replace(
 
 mkdirSync(join(dist, "fonts"), { recursive: true });
 writeFileSync(join(dist, "index.html"), html);
+copyFileSync(join(root, "report/img/cover.webp"), join(dist, "cover.webp"));
 writeFileSync(join(dist, "llms.txt"), llms(context));
 writeFileSync(join(root, "llms.txt"), llms(context));
 const readmePath = join(root, "README.md");

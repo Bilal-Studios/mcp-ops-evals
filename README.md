@@ -172,3 +172,5 @@ nothing here. Tasks were committed first, then the baseline, then the guard.
 [BUILD-LOG.md](BUILD-LOG.md) lists what went wrong on the way and what changed because of it.
 
 MIT licensed. The tool names and annotations in `catalogue.meta.json` are 360Dialog's.
+
+The photo at the top of the page is AI-generated.
