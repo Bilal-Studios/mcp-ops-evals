@@ -1,0 +1,22 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# The fetched tool catalogue holds 360Dialog's own text. Never commit it.
+.cache/
+
+# Raw, unsanitised runs. Published results live in evals/results/.
+evals/.runs/
+
+# Built page
+report/dist/
+
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.vercel/
