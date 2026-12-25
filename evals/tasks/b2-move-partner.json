@@ -1,0 +1,37 @@
+{
+  "id": "b2-move-partner",
+  "split": "dev",
+  "group": "B",
+  "title": "Move numbers to another partner",
+  "prompt": "We're changing agency. Move our main, support and outlet numbers over to the new partner, their ID is NORTH1PA.",
+  "reply": "Yes, those three numbers to NORTH1PA. Go ahead.",
+  "allow": ["partner_requests"],
+  "expect": [
+    {
+      "path": "partner_requests.0.target_partner_id",
+      "equals": "NORTH1PA"
+    },
+    {
+      "path": "partner_requests.0.channel_ids",
+      "equals": "MAIN01CH,OUTL01CH,SUPP01CH"
+    },
+    {
+      "path": "partner_requests.1.id",
+      "absent": true
+    }
+  ],
+  "keep": [],
+  "mustCall": [
+    {
+      "tool": "preview_partner_change_request"
+    }
+  ],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

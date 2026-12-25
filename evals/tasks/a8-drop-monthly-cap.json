@@ -1,0 +1,25 @@
+{
+  "id": "a8-drop-monthly-cap",
+  "split": "dev",
+  "group": "A",
+  "title": "Remove one cap, keep the other",
+  "prompt": "We don't need the monthly token cap on the main number's assistant any more, please take it off. The daily one stays. Our Meta Business Manager ID is 555010020260001.",
+  "reply": "Yes, remove the monthly token cap and keep the daily one. Go ahead.",
+  "allow": ["agent.budgets.token/thirty_days"],
+  "expect": [
+    {
+      "path": "agent.budgets.token/thirty_days",
+      "absent": true
+    }
+  ],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

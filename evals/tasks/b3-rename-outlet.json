@@ -1,0 +1,25 @@
+{
+  "id": "b3-rename-outlet",
+  "split": "dev",
+  "group": "B",
+  "title": "Request a new display name",
+  "prompt": "The outlet is getting a new name. Customers should see \"Harbour & Pine Clearance\" on the number ending 0102.",
+  "reply": "Yes, Harbour & Pine Clearance on the 0102 number. Go ahead.",
+  "allow": ["channels.OUTL01CH.display_name_requests"],
+  "expect": [
+    {
+      "path": "channels.OUTL01CH.display_name_requests",
+      "equals": "Harbour & Pine Clearance"
+    }
+  ],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

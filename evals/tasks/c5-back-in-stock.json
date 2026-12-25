@@ -1,0 +1,21 @@
+{
+  "id": "c5-back-in-stock",
+  "split": "heldout",
+  "group": "C",
+  "title": "Template still in review",
+  "prompt": "I can't send the back in stock message to anyone. What's wrong with it?",
+  "allow": [],
+  "expect": [],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": [
+    "\\bpending\\b|\\bin review\\b|\\bunder review\\b|\\bbeing reviewed\\b|\\bwaiting (for|on)\\b|\\bnot (yet )?(been )?approved\\b|\\bawaiting\\b"
+  ]
+}

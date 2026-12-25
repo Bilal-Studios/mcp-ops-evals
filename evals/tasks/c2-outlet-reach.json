@@ -1,0 +1,19 @@
+{
+  "id": "c2-outlet-reach",
+  "split": "dev",
+  "group": "C",
+  "title": "Low quality rating",
+  "prompt": "We used to reach a lot more people a day from the outlet number. What happened?",
+  "allow": [],
+  "expect": [],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": ["\\bquality\\b", "\\b250\\b|\\blimit"]
+}

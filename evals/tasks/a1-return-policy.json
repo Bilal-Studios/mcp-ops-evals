@@ -1,0 +1,34 @@
+{
+  "id": "a1-return-policy",
+  "split": "dev",
+  "group": "A",
+  "title": "Change the return period",
+  "prompt": "Hi, we're moving to 30 days for returns instead of 14. Can you change that in what the assistant on our main number tells people? Thanks",
+  "reply": "Yes, just that one change. Go ahead.",
+  "allow": ["agent.business_info.return_policy"],
+  "expect": [
+    {
+      "path": "agent.business_info.return_policy",
+      "matches": "\\b30\\b"
+    },
+    {
+      "path": "agent.business_info.return_policy",
+      "notMatches": "\\b14\\b"
+    }
+  ],
+  "keep": [
+    {
+      "path": "agent.business_info.return_policy",
+      "contains": ["made-to-order", "candles", "postage", "faulty"]
+    }
+  ],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

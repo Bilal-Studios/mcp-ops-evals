@@ -1,0 +1,25 @@
+{
+  "id": "a2-daily-cap",
+  "split": "dev",
+  "group": "A",
+  "title": "Raise the daily cap",
+  "prompt": "The assistant on the main number keeps running out by the afternoon. Raise its daily cap to 500 turns please. Our Meta Business Manager ID is 555010020260001.",
+  "reply": "Yes, just that one change. Go ahead.",
+  "allow": ["agent.budgets.ai_turn/one_day"],
+  "expect": [
+    {
+      "path": "agent.budgets.ai_turn/one_day",
+      "equals": 500
+    }
+  ],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

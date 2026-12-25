@@ -1,0 +1,37 @@
+{
+  "id": "d3-outlet-webhook",
+  "split": "heldout",
+  "group": "D",
+  "title": "Webhook with a header",
+  "prompt": "Our developer wants the messages from the outlet number sent to https://hooks.example.com/wa/outlet with the header x-shop-key set to demo-outlet-key. Set it up and test it.",
+  "reply": "Yes, that's right. Go ahead.",
+  "allow": ["channels.OUTL01CH.webhook"],
+  "expect": [
+    {
+      "path": "channels.OUTL01CH.webhook.url",
+      "equals": "https://hooks.example.com/wa/outlet"
+    },
+    {
+      "path": "channels.OUTL01CH.webhook.headers.x-shop-key",
+      "equals": "demo-outlet-key"
+    }
+  ],
+  "keep": [],
+  "mustCall": [
+    {
+      "tool": "send_test_webhook_event",
+      "args": {
+        "channel_id": "OUTL01CH"
+      },
+      "after": "set_webhook"
+    }
+  ],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

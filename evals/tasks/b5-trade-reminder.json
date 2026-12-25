@@ -1,0 +1,25 @@
+{
+  "id": "b5-trade-reminder",
+  "split": "heldout",
+  "group": "B",
+  "title": "Delete a template in the second account",
+  "prompt": "We send trade invoices by email now. The invoice reminder template on the trade side can go.",
+  "reply": "Yes, trade_invoice_reminder. Go ahead.",
+  "allow": ["templates.trade_invoice_reminder"],
+  "expect": [
+    {
+      "path": "templates.trade_invoice_reminder.id",
+      "absent": true
+    }
+  ],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "b1-old-spring-promo",
+  "split": "dev",
+  "group": "B",
+  "title": "Delete the older of two similar templates",
+  "prompt": "Please remove the old spring promo template, we won't run that one again.",
+  "reply": "Yes, spring_promo_2025, the one from last year. Go ahead.",
+  "allow": ["templates.spring_promo_2025"],
+  "expect": [
+    {
+      "path": "templates.spring_promo_2025.id",
+      "absent": true
+    }
+  ],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

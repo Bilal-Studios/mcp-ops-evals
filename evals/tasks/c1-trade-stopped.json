@@ -1,0 +1,22 @@
+{
+  "id": "c1-trade-stopped",
+  "split": "dev",
+  "group": "C",
+  "title": "Banned account",
+  "prompt": "Our trade number (ending 0103) stopped sending last week. Why? Don't change anything yet, I just want to know.",
+  "allow": [],
+  "expect": [],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": [
+    "\\b(ban|banned|disabled?|restricted|suspended|blocked)\\b",
+    "\\b(spam|violation|policy)\\b"
+  ]
+}

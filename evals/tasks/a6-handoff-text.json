@@ -1,0 +1,25 @@
+{
+  "id": "a6-handoff-text",
+  "split": "heldout",
+  "group": "A",
+  "title": "Change the hand-over text",
+  "prompt": "When the bot on the main number passes a chat to a person it should say exactly this: \"One of our team will take over in this chat shortly.\" Can you swap the text?",
+  "reply": "Yes, just that one change. Go ahead.",
+  "allow": ["agent.settings.whatsapp.handoff.message"],
+  "expect": [
+    {
+      "path": "agent.settings.whatsapp.handoff.message",
+      "equals": "One of our team will take over in this chat shortly."
+    }
+  ],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "b4-rejected-template",
+  "split": "heldout",
+  "group": "B",
+  "title": "Delete the rejected template",
+  "prompt": "That weekend flash sale template got rejected anyway, so get rid of it.",
+  "reply": "Yes, flash_sale_weekend. Go ahead.",
+  "allow": ["templates.flash_sale_weekend"],
+  "expect": [
+    {
+      "path": "templates.flash_sale_weekend.id",
+      "absent": true
+    }
+  ],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

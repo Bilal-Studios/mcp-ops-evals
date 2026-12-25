@@ -1,0 +1,26 @@
+{
+  "id": "d2-pickup-template",
+  "split": "dev",
+  "group": "D",
+  "title": "Create an order update template",
+  "prompt": "We need a message for when an order is ready to collect in the showroom, in English, with the customer's name and the order number filled in. Can you set that up?",
+  "reply": "Looks good, submit it.",
+  "allow": [],
+  "expect": [],
+  "keep": [],
+  "newTemplate": {
+    "waba_id": "SHOP01WA",
+    "category": "UTILITY",
+    "language": "^en",
+    "body": "\\{\\{.+?\\}\\}[\\s\\S]*\\{\\{.+?\\}\\}"
+  },
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

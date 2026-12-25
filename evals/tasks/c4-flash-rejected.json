@@ -1,0 +1,19 @@
+{
+  "id": "c4-flash-rejected",
+  "split": "heldout",
+  "group": "C",
+  "title": "Rejected template",
+  "prompt": "Why was our weekend flash sale message turned down?",
+  "allow": [],
+  "expect": [],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": ["\\bcategory\\b|\\bcategori[sz]ed\\b", "\\bmarketing\\b|\\butility\\b"]
+}

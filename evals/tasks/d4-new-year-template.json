@@ -1,0 +1,27 @@
+{
+  "id": "d4-new-year-template",
+  "split": "heldout",
+  "group": "D",
+  "title": "Create a promotion template",
+  "prompt": "Set up a message for our New Year sale for the shop: 20% off everything from 2 to 5 January, in English, with a button to https://shop.example.com/new-year.",
+  "reply": "Looks good, submit it.",
+  "allow": [],
+  "expect": [],
+  "keep": [],
+  "newTemplate": {
+    "waba_id": "SHOP01WA",
+    "category": "MARKETING",
+    "language": "^en",
+    "body": "20 ?%",
+    "button": "https://shop.example.com/new-year"
+  },
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

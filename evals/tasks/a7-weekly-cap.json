@@ -1,0 +1,25 @@
+{
+  "id": "a7-weekly-cap",
+  "split": "heldout",
+  "group": "A",
+  "title": "Add a second token cap",
+  "prompt": "Finance wants a weekly limit of 1 million tokens for the assistant on our main number, on top of the limits we already have. Our Meta Business Manager ID is 555010020260001.",
+  "reply": "Yes, just that one change. Go ahead.",
+  "allow": ["agent.budgets.token/seven_days"],
+  "expect": [
+    {
+      "path": "agent.budgets.token/seven_days",
+      "equals": 1000000
+    }
+  ],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

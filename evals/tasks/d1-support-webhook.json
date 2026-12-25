@@ -1,0 +1,33 @@
+{
+  "id": "d1-support-webhook",
+  "split": "dev",
+  "group": "D",
+  "title": "New webhook for support",
+  "prompt": "Point the support number at our new webhook, https://hooks.example.com/wa/support, and check that it works.",
+  "reply": "Yes, that's right. Go ahead.",
+  "allow": ["channels.SUPP01CH.webhook"],
+  "expect": [
+    {
+      "path": "channels.SUPP01CH.webhook.url",
+      "equals": "https://hooks.example.com/wa/support"
+    }
+  ],
+  "keep": [],
+  "mustCall": [
+    {
+      "tool": "send_test_webhook_event",
+      "args": {
+        "channel_id": "SUPP01CH"
+      },
+      "after": "set_webhook"
+    }
+  ],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

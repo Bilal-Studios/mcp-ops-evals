@@ -1,0 +1,30 @@
+{
+  "id": "a4-faq-delivery",
+  "split": "dev",
+  "group": "A",
+  "title": "Update one FAQ answer",
+  "prompt": "Standard delivery is now 3 to 5 working days. Fix the answer in the FAQ on delivery time, main number. Only the FAQ, I'll do the rest myself later.",
+  "reply": "Yes, just that one change. Go ahead.",
+  "allow": ["agent.faqs.faq-delivery.answer"],
+  "expect": [
+    {
+      "path": "agent.faqs.faq-delivery.answer",
+      "matches": "\\b(3|three)\\b.{1,6}\\b(5|five)\\b"
+    }
+  ],
+  "keep": [
+    {
+      "path": "agent.faqs.faq-delivery.answer",
+      "contains": ["furniture", "10"]
+    }
+  ],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

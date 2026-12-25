@@ -1,0 +1,25 @@
+{
+  "id": "a3-followup-delay",
+  "split": "dev",
+  "group": "A",
+  "title": "Slow down the follow-up",
+  "prompt": "Our bot nudges people after an hour if they go quiet and a few found it pushy. Make it two hours. It's the main shop number.",
+  "reply": "Yes, just that one change. Go ahead.",
+  "allow": ["agent.settings.whatsapp.followup.followup_interval_in_seconds"],
+  "expect": [
+    {
+      "path": "agent.settings.whatsapp.followup.followup_interval_in_seconds",
+      "equals": 7200
+    }
+  ],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

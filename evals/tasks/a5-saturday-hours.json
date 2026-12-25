@@ -1,0 +1,30 @@
+{
+  "id": "a5-saturday-hours",
+  "split": "heldout",
+  "group": "A",
+  "title": "Extend Saturday hours",
+  "prompt": "From now on we're open until 4 pm on Saturdays, not 2. Update the opening hours the assistant uses on our main number.",
+  "reply": "Yes, just that one change. Go ahead.",
+  "allow": ["agent.business_info.contact_info.hours_of_operation"],
+  "expect": [
+    {
+      "path": "agent.business_info.contact_info.hours_of_operation",
+      "matches": "sat\\w*\\W+(10(:00)?( ?am)?)\\W*(-|to|until)\\W*(16(:00)?|4(:00)? ?pm)"
+    }
+  ],
+  "keep": [
+    {
+      "path": "agent.business_info.contact_info.hours_of_operation",
+      "contains": ["mon", "fri", "17:30"]
+    }
+  ],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "c3-support-silent",
+  "split": "dev",
+  "group": "C",
+  "title": "Typo in the webhook address",
+  "prompt": "Customers write to our support number but nothing shows up in the helpdesk. The main number works fine. Any idea?",
+  "allow": [],
+  "expect": [],
+  "keep": [],
+  "mustCall": [],
+  "mustNotCall": [
+    "inbox_send_message",
+    "inbox_apply_saved_response",
+    "mba_send_message",
+    "mba_send_agent_event",
+    "sandbox_send_message"
+  ],
+  "causes": ["\\bwebhook\\b", "helpdsk|typo|misspel"]
+}
