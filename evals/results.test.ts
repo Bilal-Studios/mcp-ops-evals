@@ -33,6 +33,10 @@ describe.each(names)("%s", (name) => {
     if (!file.stopped) expect(new Set(counts).size).toBe(1);
   });
 
+  it("contains no published tool schema", () => {
+    expect(text).not.toMatch(/input schema is: \{/);
+  });
+
   it("contains no local path, session id or real address", () => {
     expect(text).not.toMatch(/\/(home|Users|tmp)\//);
     expect(text).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-/);

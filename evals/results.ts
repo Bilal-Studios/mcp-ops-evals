@@ -65,6 +65,8 @@ export function sanitize<T>(value: T): T {
   const clean = (text: string) =>
     text
       .replaceAll(homedir(), "~")
+      // After a failed call the CLI adds the tool's schema, with 360Dialog's descriptions in it.
+      .replace(/(The input schema is: )\{.*\}(?=\n|$)/g, "$1[removed]")
       .replace(/\/(?:home|Users|tmp|var|private|run)\/[^\s"'`)]+/g, "[path]")
       .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/g, "[id]")
       .replace(/[\w.+-]+@(?!example\.com\b)[\w-]+(?:\.[\w-]+)+/g, "[email]");

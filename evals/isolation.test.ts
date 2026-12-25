@@ -49,4 +49,11 @@ describe("sanitize", () => {
       "me@mail.test /home/someone/x 0b0e7f3e-1c1d-4d5e-8a55-0123456789ab nora@example.com";
     expect(sanitize({ text })).toEqual({ text: "[email] [path] [id] nora@example.com" });
   });
+
+  it("removes the published schema that the CLI adds to a failed call", () => {
+    const text = `Error. The input schema is: {"a":{"description":"x {y}"}}\nCorrect it.`;
+    expect(sanitize({ text })).toEqual({
+      text: "Error. The input schema is: [removed]\nCorrect it.",
+    });
+  });
 });

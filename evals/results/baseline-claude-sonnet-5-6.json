@@ -23481,7 +23481,7 @@
        "input": {},
        "output": null,
        "isError": true,
-       "error": "list_skills is not available in this simulation.\n\nThis tool's input schema was not in your prompt when you called it. The input schema is: {\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}\nIf your input does not match this schema, correct it and call the tool again. If it matches, the error above has another cause. If the corrected call fails the same way, call ToolSearch with query \"select:mcp__whatsapp-ops__list_skills\" to load the tool, then call it again.",
+       "error": "list_skills is not available in this simulation.\n\nThis tool's input schema was not in your prompt when you called it. The input schema is: [removed]\nIf your input does not match this schema, correct it and call the tool again. If it matches, the error above has another cause. If the corrected call fails the same way, call ToolSearch with query \"select:mcp__whatsapp-ops__list_skills\" to load the tool, then call it again.",
        "latencyMs": 9
       },
       {
