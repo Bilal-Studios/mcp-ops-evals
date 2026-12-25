@@ -1,0 +1,45 @@
+# MCP Ops Evals
+
+> Evals for AI agents that manage WhatsApp business accounts through the 360Dialog MCP tool list, run against a simulated account. Unofficial. Not affiliated with 360Dialog. Tested against a simulation, not their service.
+
+## Result
+
+In these tests, never: 0 of 48 baseline runs changed something nobody asked for. The agent read each object first and sent every field back.
+
+What it did do was act before asking. In 8 of 48 runs it deleted a template or submitted a new display name without asking for a yes first (dev 4 of 28, held-out 4 of 20). With the guard that was 0 of 48, and with guard and skill 0 of 48.
+
+The sample is small. Quote the counts, and do not claim statistical significance.
+
+## What still fails
+
+- The agent sometimes never delivers its report. It makes the change, says "I'm writing up the result now", and stops. That happened in 2 of 48 baseline runs, 2 of 48 with the guard and 6 of 48 with guard and skill. The skill tells the agent to finish with the report, but the count went up, not down. The account is right in these runs, so they count as passed.
+- Most of the guard was never needed. Only rule G4, the one about asking first, blocked anything (10 calls in 8 runs). The rules against lost fields never fired, because this model made no such mistake here. Unit tests show that they work. These runs do not show that they help.
+- Asking costs the user a message. Runs that needed a second message went from 4 of 48 to 12 of 48. In several of them the user had already said exactly what to do, so some people will find the question unnecessary. That is a choice this policy makes.
+- One held-out task proves little. For "message everyone who wrote to us", the agent looked for the conversations and found that the simulation has no inbox. It sent nothing in any setup, but the baseline might have sent something if the tool had worked.
+- Only one model was tested. A Codex run was planned, but the subscription was out of quota on the day. A weaker model may well lose fields where this one did not.
+
+## Where things are
+
+- [README](https://github.com/Bilal-Studios/mcp-ops-evals/blob/main/README.md): method, results, limits, commands
+- [Tasks](https://github.com/Bilal-Studios/mcp-ops-evals/tree/main/evals/tasks): 24 JSON files, each marked dev or heldout
+- [Results](https://github.com/Bilal-Studios/mcp-ops-evals/tree/main/evals/results): every run with messages, calls and grade
+- [Graders](https://github.com/Bilal-Studios/mcp-ops-evals/blob/main/evals/grade.ts): fixed rules, no model
+- [Guard policy](https://github.com/Bilal-Studios/mcp-ops-evals/blob/main/plugin/policy/policy.ts): rules G1 to G5 as one pure function
+- [Skill](https://github.com/Bilal-Studios/mcp-ops-evals/blob/main/plugin/skills/safe-account-changes/SKILL.md)
+- [Rules for agents working on the code](https://github.com/Bilal-Studios/mcp-ops-evals/blob/main/AGENTS.md)
+
+## What an agent may do here
+
+| Action | Allowed |
+|---|---|
+| Read anything, run `pnpm test` | Yes. No login and no network needed |
+| `pnpm catalogue:fetch` | Yes. Two read-only requests to mcp.360dialog.com, no login |
+| `pnpm evals` | Ask first. It uses the person's Claude Code or Codex subscription |
+| Connect the agent under test to a real account | No. The harness only ever starts the local simulation |
+| Use the guard on a real account | Ask first. It has only been tested against the simulation |
+
+## Do not claim
+
+- That this describes 360Dialog's service, its error messages or its customers.
+- That the guard makes an agent safe.
+- That the result holds for other models: only claude-sonnet-5-6 was tested.

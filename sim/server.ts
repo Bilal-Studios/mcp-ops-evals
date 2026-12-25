@@ -72,11 +72,20 @@ export interface CallLogEntry {
   message: string | null;
 }
 
+/** Compiling is slow and definitions never change, so each one is compiled once per process. */
+const compile = schemaCompiler();
+const validators = new WeakMap<ToolDefinition, ValidateFunction>();
+function validatorFor(definition: ToolDefinition): ValidateFunction {
+  const known = validators.get(definition);
+  if (known) return known;
+  const validate = compile(definition.inputSchema);
+  validators.set(definition, validate);
+  return validate;
+}
+
 export class Simulation {
   readonly catalogue: Catalogue;
   account: Account;
-  private readonly compile = schemaCompiler();
-  private readonly validators = new Map<string, ValidateFunction>();
 
   constructor(catalogue: Catalogue = loadCatalogue(), account: Account = seedAccount()) {
     this.catalogue = catalogue;
@@ -96,11 +105,7 @@ export class Simulation {
     const handler = Object.hasOwn(HANDLERS, name) ? HANDLERS[name] : undefined;
     if (!handler) return fail("unavailable", `${name} is not available in this simulation.`);
 
-    let validate = this.validators.get(name);
-    if (!validate) {
-      validate = this.compile(definition.inputSchema);
-      this.validators.set(name, validate);
-    }
+    const validate = validatorFor(definition);
     if (!validate(args)) {
       const details = (validate.errors ?? [])
         .slice(0, 5)

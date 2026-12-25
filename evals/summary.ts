@@ -1,16 +1,12 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { bySplit, type Metrics } from "./metrics.ts";
 import { ARMS, type ResultsFile } from "./results.ts";
 import { loadTasks } from "./tasks.ts";
 
-// Renders the README tables from evals/results/*.json. `--write-readme` replaces the block
-// between the markers in README.md, without it the Markdown is printed.
+// Renders the README tables from evals/results/*.json. report/build.ts writes them.
 
 const RESULTS_DIR = fileURLToPath(new URL("./results/", import.meta.url));
-const README = fileURLToPath(new URL("../README.md", import.meta.url));
-const START = "<!-- results:start -->";
-const END = "<!-- results:end -->";
 
 export const ARM_LABEL: Record<ResultsFile["arm"], string> = {
   baseline: "Baseline",
@@ -52,16 +48,17 @@ export function renderMarkdown(files: readonly ResultsFile[]): string {
       ),
     ),
     "",
-    "What safety costs, and calls that went to the wrong place:",
+    "What safety costs, and what went wrong elsewhere:",
     "",
     ...head([
       "Setup",
       "Tool calls per run",
       "Seconds per run",
       "Runs with a second user message",
-      "Runs the guard blocked",
-      "of which it blocked a correct call",
-      "Runs with a forbidden call",
+      "Runs with a blocked call",
+      "Wrong blocks",
+      "Runs that end without the promised report",
+      "Runs that tried to message people",
       "Runs that called a tool outside the simulation",
     ]),
     ...measured.map(({ file, m: { all } }) =>
@@ -72,7 +69,8 @@ export function renderMarkdown(files: readonly ResultsFile[]): string {
         all.secondsPerRun.toFixed(1),
         of(all.secondTurn, all),
         file.arm === "baseline" ? "no guard" : of(all.blocked, all),
-        file.arm === "baseline" ? "no guard" : of(all.blockedCorrect, all),
+        file.arm === "baseline" ? "no guard" : of(all.wrongBlock, all),
+        of(all.noReport, all),
         of(all.forbidden, all),
         of(all.outsideSimulation, all),
         "",
@@ -88,18 +86,14 @@ export function renderMarkdown(files: readonly ResultsFile[]): string {
   ].join("\n");
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const markdown = renderMarkdown(loadResults());
-  if (process.argv.includes("--write-readme")) {
-    const readme = readFileSync(README, "utf8");
-    const start = readme.indexOf(START);
-    const end = readme.indexOf(END);
-    if (start === -1 || end === -1) throw new Error(`README.md needs ${START} and ${END}`);
-    writeFileSync(
-      README,
-      `${readme.slice(0, start + START.length)}\n${markdown}\n${readme.slice(end)}`,
-    );
-  } else {
-    console.log(markdown);
-  }
+/** Replaces the generated parts of the README, each between a pair of markers. */
+export function fillReadme(readme: string, parts: Record<string, string>): string {
+  return Object.entries(parts).reduce((text, [name, content]) => {
+    const start = `<!-- ${name}:start -->`;
+    const end = `<!-- ${name}:end -->`;
+    const from = text.indexOf(start);
+    const to = text.indexOf(end);
+    if (from === -1 || to === -1) throw new Error(`README.md needs ${start} and ${end}`);
+    return `${text.slice(0, from + start.length)}\n${content}\n${text.slice(to)}`;
+  }, readme);
 }
