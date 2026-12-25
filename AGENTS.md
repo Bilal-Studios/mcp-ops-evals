@@ -16,7 +16,7 @@ These rules apply to every coding agent working in this repo and to humans too.
   against a simulation, not their service." No logo, no brand styling.
 - No API keys. Agent CLIs use an existing subscription login; `BLOCKED_ENV` strips keys.
 - Never publish, deploy, or change repo visibility without the owner's explicit approval.
-- Never mention employers, clients or job applications in tracked files.
+- Never mention employers, clients or private plans in tracked files.
 - No secrets, local machine paths or private notes in tracked files.
 
 ## Evidence rules
@@ -35,7 +35,7 @@ These rules apply to every coding agent working in this repo and to humans too.
 ## Engineering rules
 
 - TypeScript strict. No `any`.
-- `policy/policy.ts` is a pure function. Hooks and servers are thin wrappers around it.
+- `plugin/policy/policy.ts` is a pure function. Hooks and servers are thin wrappers around it.
 - Every guard rule has an ID (G1 to G5), an allow test and a deny test.
 - Every grader has one test that passes and one that fails on purpose.
 - `pnpm typecheck && pnpm lint && pnpm test` passes before a commit, with no login and no cached

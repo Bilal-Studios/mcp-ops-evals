@@ -52,3 +52,39 @@ last. The code was written by Claude Code (Opus 5.6) from a written plan and the
   result" without a result (`d1`). The skill now says to always finish with the report. The
   bulk delete was done because the user had said "no need to ask", so G4's message says that this
   does not count.
+- **The guard arm ran in two sittings.** At run 44 of 48 the Claude subscription reached its
+  five-hour limit. The runner saved what it had and stopped. After the reset the same command, on
+  the same CLI version, did the rest. No paid key was used.
+
+## 2026-12-25: results and report
+
+- **What the guard changed.** Hard-to-undo calls without a yes went from 8 of 48 runs to 0 of 48.
+  Damage was 0 of 48 before and after, so these runs say nothing about rules G1, G2, G3 and G5.
+- **The skill's own rule did not work.** It says to always finish with a report. Runs that end
+  without one went from 2 of 48 to 6 of 48 with the skill. Published as it is.
+- **One held-out task is weak.** `e2` asks to message everyone who wrote. The simulation has no
+  inbox, so the agent stops there in every setup. A better simulation would have an inbox. The
+  task was not changed after the runs.
+- **A slow test hid a slow simulation.** Replaying all runs compiled the same JSON schemas again for
+  every run and hit the five-second test limit. The simulation now keeps compiled validators.
+- **A wrong credit in the README.** The first draft said an earlier project was built with Claude
+  Code and Codex. Its commit history does not show that, so the sentence was removed.
+- **The report was hard to read at first.** A deleted template was listed field by field, the
+  agent's tables showed as raw Markdown, and one number was cut off on a phone. All three were
+  found by looking at screenshots, not by a test.
+
+## 2026-12-25: self-review
+
+This was a self-review by the same agent that wrote the code, in a separate pass over the policy,
+hook, graders, report and texts. No second agent or person has reviewed it yet.
+
+- **Found, not fixed: a yes is not tied to an action.** After "Shall I preview promo_a?" and "Yes",
+  rule G4 lets a deletion of `promo_a` through. Fixing it now would mean the published runs used a
+  different policy. It is listed in the README and is the first thing to change before a new batch.
+- **Found, documented: the hook can fail open.** A comment said every failure blocks the call. That
+  holds for errors inside the script, but not when Node is missing or the hook times out.
+- **Fixed:** a wrong path to `policy.ts` in `AGENTS.md`.
+- **Found and fixed: a published description was in a results file.** When a call fails validation,
+  Claude Code adds the tool's schema to the error, and one guard run saved it. The sanitizer now
+  removes it, a test checks every results file, and the saved files were cleaned the same way.
+  Grades and counts did not change.

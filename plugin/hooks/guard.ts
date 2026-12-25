@@ -16,7 +16,8 @@ import { type Args, checkCall, type HistoryEvent } from "../policy/policy.ts";
 //   Stop              the agent's closing message, so a later "yes" can be tied to it
 //   PostToolUse       which calls succeeded and what they returned
 //   PreToolUse        asks the policy, and blocks with a reason the agent can act on
-// If anything goes wrong in PreToolUse the call is blocked, not let through.
+// If this script fails in PreToolUse the call is blocked. If it cannot start at all, or times out,
+// Claude Code lets the call through.
 
 interface HookInput {
   hook_event_name: string;
