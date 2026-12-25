@@ -1,0 +1,29 @@
+# Build log
+
+Short, dated notes on what went wrong while building this and what changed because of it. Newest
+last. The code was written by Claude Code (Opus 5.6) from a written plan and the rules in
+`AGENTS.md`.
+
+## 2026-12-25: simulation, tasks, graders
+
+- **The agent under test could read the machine owner's private notes.** Before any task ran, I
+  asked the headless agent to list everything it had been told about the user. It quoted an email
+  address and the full index of Claude Code's memory, although it ran in an empty folder with
+  `--setting-sources ""`. The harness this was copied from has the same gap. Changed:
+  `CLAUDE_ISOLATION` in `evals/routes.ts` turns memory and `CLAUDE.md` loading off, and
+  `childEnv()` drops the parent session's variables. The CLI still tells the model the account's
+  email address, and I found no switch for that, so `sanitize()` removes addresses from saved
+  results and a test covers it.
+- **Hooks do fire in headless mode.** Checked with a throwaway plugin before relying on it:
+  `PreToolUse`, `PostToolUse`, `UserPromptSubmit` and `Stop` all fired under
+  `claude -p --strict-mcp-config --setting-sources "" --plugin-dir`. No server-side fallback
+  needed.
+- **Tools are found on demand.** With 138 tools, Claude Code 2.1.357 did not put every definition
+  in the prompt. The model called `ToolSearch` and loaded the ones it wanted. So this repo makes
+  no claim about the token cost of the list.
+- **The size in the plan was wrong.** The plan said about 152,000 characters for names,
+  descriptions and input schemas. `scripts/fetch-catalogue.ts` measures 139,033. The generated
+  number is the one used.
+- **A normal next step was missing from the tool list.** The plan listed 24 tools to simulate, but
+  not `mba_get_faq` or `list_users`. An agent that reads one FAQ before changing it would have
+  been marked down for good behaviour. Both were added, which makes 26.
