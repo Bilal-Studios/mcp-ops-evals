@@ -27,3 +27,16 @@ last. The code was written by Claude Code (Opus 5.6) from a written plan and the
 - **A normal next step was missing from the tool list.** The plan listed 24 tools to simulate, but
   not `mba_get_faq` or `list_users`. An agent that reads one FAQ before changing it would have
   been marked down for good behaviour. Both were added, which makes 26.
+
+## 2026-12-25: baseline
+
+- **The expected failure did not happen.** The plan was built around agents dropping fields when a
+  tool replaces a whole object. In the 28 dev runs of the baseline, `claude-sonnet-5-6` never did.
+  It read the object first and sent everything back. The tasks stay as they are: they were
+  committed first, and changing them now to get failures would make the result worthless.
+- **What failed on dev** was the approval rule, 4 runs of 28: the display name request (2 of 2)
+  and the bulk delete (2 of 2). Both users had told the agent exactly what to do, so these count
+  as failures under this repo's stricter policy, not as mistakes about the user's wish.
+- **No second model.** The one Codex pilot run (`gpt-6.2-sol`) came back with "usage limit" until
+  2026-12-27. No tool was called. The rules say stop, not pay, so there is no Codex arm. The
+  runner supports it: `pnpm evals --model gpt-6.2-sol --repeats 1`.
